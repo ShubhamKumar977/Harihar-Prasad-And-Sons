@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Harihar Prasad &amp; Sons | Heritage Grocery &amp; Darjeeling Tea Store</title>
+  <title>Harihar Prasad &amp; Sons | Chawk Bazar, Darjeeling Grocery &amp; Tea Store</title>
 
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -37,11 +37,14 @@
             parchment: {
               DEFAULT: '#FBF8F1',
               warm: '#F3EDE0',
-              card: '#FFFFFF',
+              border: '#E5E0D5',
             },
             gold: {
               warm: '#C6923A',
               light: '#F8EED9',
+            },
+            charcoal: {
+              ink: '#1C2420',
             },
           },
           fontFamily: {
@@ -49,8 +52,8 @@
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
-            heritage: '0 14px 36px -12px rgba(26, 60, 42, 0.14)',
-            float: '0 -10px 30px -8px rgba(26, 60, 42, 0.2)',
+            card: '0 6px 20px -6px rgba(26, 60, 42, 0.08)',
+            float: '0 -10px 30px -8px rgba(26, 60, 42, 0.24)',
           },
         },
       },
@@ -63,7 +66,8 @@
       --terracotta: #D96B27;
       --parchment: #FBF8F1;
       --sage: #EBF2EE;
-      --gold-warm: #C6923A;
+      --border-soft: #E5E0D5;
+      --charcoal-ink: #1C2420;
     }
 
     * {
@@ -73,7 +77,7 @@
     html,
     body {
       background-color: var(--parchment);
-      color: #1B2820;
+      color: var(--charcoal-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: clip;
     }
@@ -86,57 +90,6 @@
       scrollbar-width: none;
     }
 
-    /* Subtle Himalayan Botanical Pattern */
-    .heritage-pattern {
-      background-color: #FBF8F1;
-      background-image:
-        radial-gradient(rgba(26, 60, 42, 0.055) 1px, transparent 1px),
-        radial-gradient(rgba(198, 146, 58, 0.065) 1px, #FBF8F1 1px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
-    }
-
-    .glass-nav {
-      background: rgba(251, 248, 241, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(26, 60, 42, 0.1);
-    }
-
-    /* Smooth Entrance & Scroll Reveal */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-up {
-      opacity: 0;
-      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .delay-1 { animation-delay: 0.06s; }
-    .delay-2 { animation-delay: 0.16s; }
-    .delay-3 { animation-delay: 0.26s; }
-
-    .product-card {
-      opacity: 0;
-      transform: translateY(20px);
-      transition:
-        opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
-    }
-    .product-card.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Drawer / Bottom Sheet Slide Animations */
     @keyframes drawerSlideRight {
       from { transform: translateX(100%); }
@@ -147,11 +100,11 @@
       to { transform: translateY(0); }
     }
     .animate-drawer {
-      animation: sheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: sheetSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @media (min-width: 640px) {
       .animate-drawer {
-        animation: drawerSlideRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: drawerSlideRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
     }
 
@@ -160,582 +113,304 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-tea-deep selection:text-parchment pb-24">
-  <!-- Top Scroll Progress Indicator Bar -->
-  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-tea-deep/10 pointer-events-none">
-    <div
-      id="scrollProgressBar"
-      class="h-full w-0 bg-gradient-to-r from-tea-deep via-gold-warm to-terracotta transition-all duration-75"
-    ></div>
-  </div>
-
-  <!-- Top Darjeeling Heritage Announcement Strip -->
-  <div class="bg-tea-deep text-parchment text-xs py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-gold-warm"></span>
-        <span>
-          <strong>Fresh Hill Provisions &amp; Darjeeling Tea</strong> • Free Darjeeling Delivery above
-          <strong class="text-gold-warm">₹500</strong> (100% Cash on Delivery)
-        </span>
-      </div>
-      <div class="hidden md:flex items-center gap-4 text-parchment/85">
-        <span class="inline-flex items-center gap-1.5">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-warm"></i>
-          Darjeeling, West Bengal
-        </span>
-        <span class="opacity-40">|</span>
-        <a href="tel:+916295436742" class="text-gold-warm font-semibold hover:underline">
-          +91 62954 36742
+<body class="antialiased selection:bg-tea-deep selection:text-parchment pb-28 text-charcoal-ink">
+  <!-- Sticky Top Header & Category Bar -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-parchment-border shadow-2xs">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <!-- Top Row: Brand, Location, Desktop Search, Refresh & Basket -->
+      <div class="py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4">
+        <!-- Brand & Exact Shop Location -->
+        <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-tea-deep text-parchment flex items-center justify-center shrink-0 border border-gold-warm/40 shadow-2xs">
+            <i data-lucide="leaf" class="w-4 h-4 sm:w-5 sm:h-5 text-gold-warm group-hover:rotate-12 transition-transform"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-serif text-base sm:text-xl font-extrabold text-tea-deep leading-tight truncate">
+              Harihar Prasad &amp; Sons
+            </h1>
+            <p class="text-[11px] sm:text-xs font-medium text-charcoal-ink/75 flex items-center gap-1 truncate mt-0.5">
+              <i data-lucide="map-pin" class="w-3 h-3 text-terracotta shrink-0"></i>
+              <span class="truncate">G Building, Chawk Bazar, Beside Old Rum Shop, Darjeeling</span>
+            </p>
+          </div>
         </a>
-      </div>
-    </div>
-  </div>
 
-  <!-- Sticky Glassmorphic Header -->
-  <header class="sticky top-0 z-40 glass-nav transition-shadow duration-300" id="mainHeader">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Store Brand -->
-      <a href="#hero" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-tea-deep text-parchment flex items-center justify-center shadow-md border border-gold-warm/40">
-          <i data-lucide="leaf" class="w-5 h-5 text-gold-warm group-hover:rotate-12 transition-transform"></i>
-        </div>
-        <div>
-          <span class="block font-serif text-base sm:text-xl font-bold text-tea-deep leading-none tracking-tight">
-            Harihar Prasad &amp; Sons
-          </span>
-          <span class="block text-[11px] font-semibold text-terracotta mt-1 tracking-wide uppercase">
-            Heritage Grocer • Darjeeling
-          </span>
-        </div>
-      </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-tea-deep/80">
-        <a href="#catalog" class="hover:text-terracotta transition-colors">Live Store Catalog</a>
-        <a href="#how-it-works" class="hover:text-terracotta transition-colors">Doorstep COD</a>
-        <a href="#store-info" class="hover:text-terracotta transition-colors">Visit Store</a>
-      </nav>
-
-      <!-- Search & Live Basket Count Badge -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <div class="relative hidden md:block w-56 xl:w-64">
+        <!-- Desktop Live Search Bar -->
+        <div class="relative hidden md:block flex-1 max-w-md mx-2">
           <i data-lucide="search" class="w-4 h-4 text-tea-deep/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input
             type="text"
-            id="navSearchInput"
-            placeholder="Search Darjeeling tea, dal, rice..."
-            aria-label="Search store items"
-            class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-tea-deep/15 rounded-xl text-tea-deep placeholder:text-tea-deep/45 focus:outline-none focus:border-terracotta transition-all"
-          />
-        </div>
-
-        <button
-          type="button"
-          id="headerCartBtn"
-          onclick="toggleCartDrawer(true)"
-          aria-label="Open Grocery Basket"
-          class="relative inline-flex items-center gap-2 bg-tea-deep hover:bg-tea-mid text-parchment px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer"
-        >
-          <i data-lucide="shopping-basket" class="w-4 h-4 text-gold-warm"></i>
-          <span class="hidden sm:inline">Basket</span>
-          <span
-            id="cartBadge"
-            class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold bg-terracotta text-white rounded-lg"
-          >
-            0
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onclick="toggleMobileMenu()"
-          aria-label="Toggle Menu"
-          class="lg:hidden p-2.5 rounded-xl bg-tea-deep/5 hover:bg-tea-deep/10 text-tea-deep transition-colors cursor-pointer"
-        >
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden px-4 pb-4 pt-2 border-t border-tea-deep/10 bg-parchment space-y-3">
-      <div class="relative md:hidden">
-        <i data-lucide="search" class="w-4 h-4 text-tea-deep/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input
-          type="text"
-          id="mobileSearchInput"
-          placeholder="Search tea, grains, spices, oil..."
-          class="w-full pl-10 pr-4 py-2.5 text-base bg-white border border-tea-deep/15 rounded-xl text-tea-deep focus:outline-none focus:border-terracotta"
-        />
-      </div>
-      <div class="grid grid-cols-2 gap-2 text-sm font-semibold text-tea-deep">
-        <a href="#catalog" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-parchment-warm hover:bg-tea-sage">
-          Live Catalog
-        </a>
-        <a href="#how-it-works" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-parchment-warm hover:bg-tea-sage">
-          Delivery Zones
-        </a>
-        <a href="#store-info" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-parchment-warm hover:bg-tea-sage">
-          Store Location
-        </a>
-        <button
-          type="button"
-          onclick="toggleMobileMenu(); handleWhatsAppInquiry();"
-          class="px-3 py-2.5 rounded-xl bg-tea-deep text-parchment text-left font-semibold cursor-pointer"
-        >
-          WhatsApp Desk
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section id="hero" class="relative pt-8 pb-14 sm:pt-14 sm:pb-20 heritage-pattern border-b border-tea-deep/10 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <!-- Hero Left Copy -->
-        <div class="lg:col-span-7 space-y-5">
-          <div class="animate-fade-up delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-light border border-gold-warm/40 text-xs font-semibold text-tea-deep">
-            <i data-lucide="award" class="w-4 h-4 text-terracotta"></i>
-            <span>Trusted Family Provisions in the Queen of Hills • Darjeeling</span>
-          </div>
-
-          <h1 class="animate-fade-up delay-2 font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-tea-deep leading-[1.1] tracking-tight">
-            Pure Himalayan Provisions &amp; <span class="text-terracotta italic">Garden-Fresh</span> Essentials.
-          </h1>
-
-          <p class="animate-fade-up delay-3 text-base sm:text-lg text-tea-deep/80 max-w-2xl leading-relaxed">
-            From orthodox Darjeeling teas, Kalimpong cheese, and hill spices to daily kitchen staples—order directly from <strong>Harihar Prasad &amp; Sons</strong> with doorstep Cash on Delivery across Darjeeling.
-          </p>
-
-          <div class="animate-fade-up delay-3 flex flex-wrap items-center gap-3.5 pt-2">
-            <a
-              href="#catalog"
-              class="inline-flex items-center gap-2.5 bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-heritage transition-all active:scale-95"
-            >
-              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-              <span>Shop Live Groceries</span>
-            </a>
-
-            <button
-              type="button"
-              onclick="handleWhatsAppInquiry()"
-              class="inline-flex items-center gap-2.5 bg-white hover:bg-tea-sage text-tea-deep border border-tea-deep/20 font-semibold text-sm sm:text-base px-5 py-3.5 rounded-2xl transition-all cursor-pointer"
-            >
-              <i data-lucide="message-circle" class="w-5 h-5 text-[#25D366]"></i>
-              <span>WhatsApp: +91 62954 36742</span>
-            </button>
-          </div>
-
-          <!-- Store Highlights -->
-          <div class="pt-5 grid grid-cols-3 gap-4 max-w-lg border-t border-tea-deep/10">
-            <div>
-              <p class="font-serif text-xl sm:text-2xl font-bold text-tea-deep">100% COD</p>
-              <p class="text-xs text-tea-deep/70 mt-0.5">Pay at Doorstep</p>
-            </div>
-            <div>
-              <p class="font-serif text-xl sm:text-2xl font-bold text-terracotta">Free &gt; ₹500</p>
-              <p class="text-xs text-tea-deep/70 mt-0.5">Darjeeling Delivery</p>
-            </div>
-            <div>
-              <p class="font-serif text-xl sm:text-2xl font-bold text-tea-deep">Same-Day</p>
-              <p class="text-xs text-tea-deep/70 mt-0.5">Hill Dispatch</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hero Right Visual Card -->
-        <div class="lg:col-span-5 animate-fade-up delay-2">
-          <div class="relative rounded-3xl overflow-hidden shadow-heritage border-2 border-gold-warm/45 bg-tea-deep">
-            <img
-              src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=900&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x600/1A3C2A/FBF8F1?text=Darjeeling+Tea+%26+Groceries';"
-              alt="Darjeeling Tea and Hill Groceries at Harihar Prasad & Sons"
-              class="w-full h-72 sm:h-80 object-cover opacity-90"
-            />
-            <div class="p-5 sm:p-6 bg-tea-deep text-parchment space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-lg bg-gold-warm/20 text-gold-warm text-xs font-bold">
-                  DARJEELING LOCAL ZONES
-                </span>
-                <span class="text-xs text-parchment/80">100% Cash on Delivery</span>
-              </div>
-              <p class="font-serif text-xl font-bold leading-snug">
-                Chowrasta • Zakir Hussain Rd • Lebong • Dali • Ghoom • Katapahar
-              </p>
-              <p class="text-xs text-parchment/80">
-                Select items below, tap <strong>⚡ Quick COD Order</strong>, and send your itemized list directly to our store WhatsApp.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Live Google Sheet Store Catalog Section (ZERO Fallback Products) -->
-  <section id="catalog" class="py-12 sm:py-16 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header & Live Sheet Sync Controls -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
-        <div>
-          <div class="flex flex-wrap items-center gap-2.5 mb-2">
-            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">
-              Live Store Inventory
-            </span>
-
-            <div
-              id="sheetStatusPill"
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-tea-deep/15 text-xs font-semibold text-tea-deep shadow-2xs"
-            >
-              <span id="sheetStatusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-              <span id="sheetStatusText">Syncing Store Sheet...</span>
-            </div>
-
-            <button
-              type="button"
-              onclick="loadCatalogFromGoogleSheet(true)"
-              title="Re-fetch live rows from Google Sheet"
-              aria-label="Refresh Catalog"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tea-sage hover:bg-tea-deep hover:text-parchment text-tea-deep text-xs font-bold border border-tea-deep/15 transition-colors cursor-pointer"
-            >
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              <span>Refresh Catalog</span>
-            </button>
-          </div>
-
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tea-deep tracking-tight">
-            Tea, Staples, Spices &amp; Daily Needs
-          </h2>
-          <p class="text-sm sm:text-base text-tea-deep/75 mt-1.5 max-w-2xl">
-            Pick your weight or pack size, tap <strong class="text-terracotta">⚡ Quick COD Order</strong> for instant 2-tap checkout, or add multiple groceries to your basket.
-          </p>
-        </div>
-
-        <!-- Catalog Search Input -->
-        <div class="relative w-full lg:w-80">
-          <i data-lucide="search" class="w-4 h-4 text-tea-deep/50 absolute left-4 top-1/2 -translate-y-1/2"></i>
-          <input
-            type="text"
-            id="catalogSearchInput"
-            placeholder="Search tea, rice, dal, spices..."
-            class="w-full pl-11 pr-10 py-3 text-base sm:text-sm bg-white border border-tea-deep/15 rounded-2xl text-tea-deep placeholder:text-tea-deep/45 focus:outline-none focus:border-terracotta shadow-2xs"
+            id="desktopSearchInput"
+            placeholder="Search Darjeeling tea, rice, dal, spices, oil..."
+            aria-label="Search store products"
+            class="w-full pl-10 pr-9 py-2 text-sm bg-white border border-parchment-border rounded-xl text-charcoal-ink placeholder:text-charcoal-ink/45 focus:outline-none focus:border-tea-deep transition-colors"
           />
           <button
             type="button"
-            id="clearSearchBtn"
+            id="desktopClearSearchBtn"
             onclick="clearSearch()"
-            title="Clear search"
-            class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-tea-deep/50 hover:text-tea-deep cursor-pointer"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-ink/45 hover:text-tea-deep cursor-pointer"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Refresh & Live Basket Button -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="loadCatalogFromGoogleSheet(true)"
+            title="Refresh live inventory from Google Sheet"
+            aria-label="Refresh Catalog"
+            class="h-10 px-2.5 sm:px-3 rounded-xl bg-white hover:bg-tea-sage text-tea-deep border border-parchment-border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <i data-lucide="refresh-cw" id="refreshIcon" class="w-3.5 h-3.5 text-tea-mid"></i>
+            <span class="hidden sm:inline">Refresh</span>
+          </button>
+
+          <button
+            type="button"
+            id="headerBasketBtn"
+            onclick="toggleCartDrawer(true)"
+            aria-label="Open Basket"
+            class="h-10 px-3 sm:px-4 rounded-xl bg-tea-deep hover:bg-tea-mid text-parchment font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-2xs transition-all active:scale-95 cursor-pointer"
+          >
+            <i data-lucide="shopping-basket" class="w-4 h-4 text-gold-warm"></i>
+            <span class="hidden sm:inline">Basket</span>
+            <span
+              id="cartBadge"
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-extrabold bg-terracotta text-white rounded-md"
+            >
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Row -->
+      <div class="md:hidden pb-2.5">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-tea-deep/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="mobileSearchInput"
+            placeholder="Search tea, dal, rice, spices, cheese..."
+            aria-label="Search store products"
+            class="w-full pl-10 pr-9 py-2 text-base bg-white border border-parchment-border rounded-xl text-charcoal-ink placeholder:text-charcoal-ink/45 focus:outline-none focus:border-tea-deep"
+          />
+          <button
+            type="button"
+            id="mobileClearSearchBtn"
+            onclick="clearSearch()"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-ink/45 hover:text-tea-deep cursor-pointer"
           >
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- Dynamic Category Filter Pills -->
-      <div id="categoryTabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-5"></div>
+      <!-- Sticky Horizontal Scrollable Category Filter Pills -->
+      <div class="pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryTabs"></div>
+    </div>
+  </header>
 
-      <!-- Item Counter & Filter Reset -->
-      <div class="flex items-center justify-between text-xs font-semibold text-tea-deep/70 mb-6">
-        <p id="productCountLabel">LOADING STORE ITEMS...</p>
+  <!-- Compact Welcome & Store Info Strip -->
+  <div id="top" class="bg-tea-sage/85 border-b border-parchment-border">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <p class="font-medium text-tea-deep leading-snug">
+        Order Fresh Groceries &amp; Darjeeling Tea on <strong>Cash on Delivery</strong> •
+        Free Delivery above <strong class="text-terracotta">₹500</strong> •
+        Open 8 AM – 9 PM •
+        Call / WhatsApp:
+        <a href="tel:+916295436742" class="font-bold underline hover:text-terracotta">+91 62954 36742</a>
+      </p>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Subtle Live Sheet Status Indicator -->
+        <span
+          id="sheetStatusPill"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-parchment-border text-[11px] font-semibold text-tea-deep"
+        >
+          <span id="sheetStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="sheetStatusText">Syncing Sheet...</span>
+        </span>
+
+        <a
+          href="https://maps.google.com/?q=G+Building+Chawk+Bazar+Darjeeling"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tea-deep text-parchment hover:bg-tea-mid text-[11px] font-bold transition-colors"
+        >
+          <i data-lucide="map-pin" class="w-3 h-3 text-gold-warm"></i>
+          <span>View Map</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Storefront Product Grid (Immediately Above the Fold) -->
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+    <!-- Item Count & Filter Reset Bar -->
+    <div class="flex items-center justify-between text-xs font-semibold text-charcoal-ink/70 mb-3.5">
+      <p id="productCountLabel">Loading live groceries...</p>
+      <button
+        type="button"
+        id="resetFiltersBtn"
+        onclick="resetAllFilters()"
+        class="hidden text-terracotta font-bold hover:underline cursor-pointer"
+      >
+        Show All Items
+      </button>
+    </div>
+
+    <!-- Clean Animated Skeleton Cards While Fetching Google Sheet -->
+    <div id="skeletonGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+      <div class="bg-white rounded-2xl p-3 border border-parchment-border space-y-3 animate-pulse">
+        <div class="aspect-[4/3] rounded-xl bg-parchment-warm"></div>
+        <div class="h-3 w-16 rounded bg-parchment-warm"></div>
+        <div class="h-4 w-4/5 rounded bg-parchment-warm"></div>
+        <div class="flex gap-1.5">
+          <div class="h-6 w-14 rounded-lg bg-parchment-warm"></div>
+          <div class="h-6 w-14 rounded-lg bg-parchment-warm"></div>
+        </div>
+        <div class="h-9 w-full rounded-xl bg-parchment-warm"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-3 border border-parchment-border space-y-3 animate-pulse">
+        <div class="aspect-[4/3] rounded-xl bg-parchment-warm"></div>
+        <div class="h-3 w-16 rounded bg-parchment-warm"></div>
+        <div class="h-4 w-4/5 rounded bg-parchment-warm"></div>
+        <div class="flex gap-1.5">
+          <div class="h-6 w-14 rounded-lg bg-parchment-warm"></div>
+          <div class="h-6 w-14 rounded-lg bg-parchment-warm"></div>
+        </div>
+        <div class="h-9 w-full rounded-xl bg-parchment-warm"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-3 border border-parchment-border space-y-3 animate-pulse">
+        <div class="aspect-[4/3] rounded-xl bg-parchment-warm"></div>
+        <div class="h-3 w-16 rounded bg-parchment-warm"></div>
+        <div class="h-4 w-4/5 rounded bg-parchment-warm"></div>
+        <div class="flex gap-1.5">
+          <div class="h-6 w-14 rounded-lg bg-parchment-warm"></div>
+          <div class="h-6 w-14 rounded-lg bg-parchment-warm"></div>
+        </div>
+        <div class="h-9 w-full rounded-xl bg-parchment-warm"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-3 border border-parchment-border space-y-3 animate-pulse">
+        <div class="aspect-[4/3] rounded-xl bg-parchment-warm"></div>
+        <div class="h-3 w-16 rounded bg-parchment-warm"></div>
+        <div class="h-4 w-4/5 rounded bg-parchment-warm"></div>
+        <div class="flex gap-1.5">
+          <div class="h-6 w-14 rounded-lg bg-parchment-warm"></div>
+          <div class="h-6 w-14 rounded-lg bg-parchment-warm"></div>
+        </div>
+        <div class="h-9 w-full rounded-xl bg-parchment-warm"></div>
+      </div>
+    </div>
+
+    <!-- 2-Column Mobile / 3-4 Column Desktop Product Grid -->
+    <div id="productGrid" class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+
+    <!-- Offline / Private Sheet Retry State (ZERO Dummy Fallback Products) -->
+    <div
+      id="sheetErrorState"
+      class="hidden text-center py-12 px-5 bg-white rounded-3xl border border-parchment-border max-w-xl mx-auto my-6 shadow-card"
+    >
+      <div class="w-12 h-12 rounded-2xl bg-terracotta-light text-terracotta flex items-center justify-center mx-auto mb-3.5">
+        <i data-lucide="cloud-off" class="w-6 h-6"></i>
+      </div>
+      <h2 class="font-serif text-xl sm:text-2xl font-bold text-tea-deep">Unable to Load Store Sheet</h2>
+      <p id="sheetErrorReason" class="text-xs sm:text-sm text-charcoal-ink/75 mt-2 leading-relaxed">
+        We couldn’t fetch items from your Google Sheet right now. Check your internet connection or ensure the sheet is shared as
+        <strong>"Anyone with the link (Viewer)"</strong>.
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-2.5">
         <button
           type="button"
-          id="resetFiltersBtn"
-          onclick="resetAllFilters()"
-          class="hidden text-terracotta hover:underline cursor-pointer"
+          onclick="loadCatalogFromGoogleSheet(true)"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tea-deep hover:bg-tea-mid text-parchment font-bold text-xs sm:text-sm transition-colors cursor-pointer"
         >
-          Reset Filters
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-gold-warm"></i>
+          <span>Retry Sync</span>
+        </button>
+        <button
+          type="button"
+          onclick="handleWhatsAppInquiry()"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-tea-deep font-extrabold text-xs sm:text-sm transition-colors cursor-pointer"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Order on WhatsApp</span>
         </button>
       </div>
-
-      <!-- Animated Skeleton Loading Grid -->
-      <div id="skeletonGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-        <div class="bg-white rounded-3xl p-4 border border-tea-deep/10 space-y-4 animate-pulse">
-          <div class="aspect-[4/3] rounded-2xl bg-parchment-warm"></div>
-          <div class="h-3 w-20 rounded bg-parchment-warm"></div>
-          <div class="h-5 w-3/4 rounded bg-parchment-warm"></div>
-          <div class="h-9 w-full rounded-xl bg-parchment-warm"></div>
-          <div class="h-10 w-full rounded-xl bg-parchment-warm"></div>
-        </div>
-        <div class="bg-white rounded-3xl p-4 border border-tea-deep/10 space-y-4 animate-pulse">
-          <div class="aspect-[4/3] rounded-2xl bg-parchment-warm"></div>
-          <div class="h-3 w-20 rounded bg-parchment-warm"></div>
-          <div class="h-5 w-3/4 rounded bg-parchment-warm"></div>
-          <div class="h-9 w-full rounded-xl bg-parchment-warm"></div>
-          <div class="h-10 w-full rounded-xl bg-parchment-warm"></div>
-        </div>
-        <div class="bg-white rounded-3xl p-4 border border-tea-deep/10 space-y-4 animate-pulse hidden sm:block">
-          <div class="aspect-[4/3] rounded-2xl bg-parchment-warm"></div>
-          <div class="h-3 w-20 rounded bg-parchment-warm"></div>
-          <div class="h-5 w-3/4 rounded bg-parchment-warm"></div>
-          <div class="h-9 w-full rounded-xl bg-parchment-warm"></div>
-          <div class="h-10 w-full rounded-xl bg-parchment-warm"></div>
-        </div>
-        <div class="bg-white rounded-3xl p-4 border border-tea-deep/10 space-y-4 animate-pulse hidden lg:block">
-          <div class="aspect-[4/3] rounded-2xl bg-parchment-warm"></div>
-          <div class="h-3 w-20 rounded bg-parchment-warm"></div>
-          <div class="h-5 w-3/4 rounded bg-parchment-warm"></div>
-          <div class="h-9 w-full rounded-xl bg-parchment-warm"></div>
-          <div class="h-10 w-full rounded-xl bg-parchment-warm"></div>
-        </div>
-      </div>
-
-      <!-- Product Grid -->
-      <div id="productGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></div>
-
-      <!-- Sheet Unreachable / Empty State (NO Dummy Fallback Products) -->
-      <div
-        id="sheetErrorState"
-        class="hidden text-center py-14 px-6 bg-white rounded-3xl border border-terracotta/35 max-w-2xl mx-auto shadow-heritage"
-      >
-        <div class="w-14 h-14 rounded-2xl bg-terracotta-light text-terracotta flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="cloud-off" class="w-7 h-7"></i>
-        </div>
-        <h3 class="font-serif text-2xl font-bold text-tea-deep">Unable to Load Store Sheet</h3>
-        <p id="sheetErrorReason" class="text-sm text-tea-deep/80 mt-2 leading-relaxed">
-          We could not read items from your Google Sheet. Please make sure the sheet is shared as
-          <strong class="text-tea-deep">"Anyone with the link (Viewer)"</strong> and has rows with
-          <code class="text-xs bg-parchment-warm px-1.5 py-0.5 rounded">Product Name</code> and
-          <code class="text-xs bg-parchment-warm px-1.5 py-0.5 rounded">Price</code>.
-        </p>
-        <div class="mt-6 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            onclick="loadCatalogFromGoogleSheet(true)"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-tea-deep text-parchment font-bold text-sm hover:bg-tea-mid transition-all cursor-pointer"
-          >
-            <i data-lucide="refresh-cw" class="w-4 h-4 text-gold-warm"></i>
-            <span>Retry Sync</span>
-          </button>
-          <a
-            href="https://docs.google.com/spreadsheets/d/1T02CKrjJz28aCF6cXKiCTAT-Je98suFbUOf_p7EYWPI/edit?gid=0#gid=0"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-parchment-warm hover:bg-tea-sage text-tea-deep text-sm font-semibold"
-          >
-            <span>Open Google Sheet</span>
-            <i data-lucide="external-link" class="w-4 h-4"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Empty Search Results State -->
-      <div
-        id="emptySearchState"
-        class="hidden text-center py-14 px-6 bg-white rounded-3xl border border-tea-deep/10 shadow-heritage"
-      >
-        <div class="w-14 h-14 rounded-2xl bg-tea-sage text-tea-deep flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="search-x" class="w-7 h-7"></i>
-        </div>
-        <h3 class="font-serif text-2xl font-bold text-tea-deep">No Matching Groceries Found</h3>
-        <p class="text-sm text-tea-deep/75 mt-2 max-w-md mx-auto">
-          Try clearing your search or message our Darjeeling store desk directly on WhatsApp for any special grocery request.
-        </p>
-        <div class="mt-6 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            onclick="resetAllFilters()"
-            class="px-5 py-3 rounded-xl bg-parchment-warm hover:bg-tea-sage text-tea-deep text-sm font-semibold cursor-pointer"
-          >
-            Show All Items
-          </button>
-          <button
-            type="button"
-            onclick="handleWhatsAppInquiry()"
-            class="px-5 py-3 rounded-xl bg-tea-deep text-parchment text-sm font-bold cursor-pointer"
-          >
-            Ask on WhatsApp
-          </button>
-        </div>
-      </div>
     </div>
-  </section>
 
-  <!-- How Darjeeling Doorstep COD Works -->
-  <section id="how-it-works" class="py-14 sm:py-20 bg-parchment-warm border-y border-tea-deep/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">
-          Simple &amp; Reliable Hill Delivery
-        </span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tea-deep mt-2">
-          How to Order from Harihar Prasad &amp; Sons
-        </h2>
+    <!-- Empty Search Results State -->
+    <div
+      id="emptySearchState"
+      class="hidden text-center py-12 px-5 bg-white rounded-3xl border border-parchment-border max-w-xl mx-auto my-6 shadow-card"
+    >
+      <div class="w-12 h-12 rounded-2xl bg-tea-sage text-tea-deep flex items-center justify-center mx-auto mb-3.5">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
       </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-3xl border border-tea-deep/10 shadow-2xs space-y-3">
-          <span class="inline-flex w-9 h-9 rounded-xl bg-tea-deep text-gold-warm font-serif font-bold items-center justify-center">
-            1
-          </span>
-          <h3 class="font-serif text-lg font-bold text-tea-deep">Choose Groceries &amp; Pack</h3>
-          <p class="text-sm text-tea-deep/75 leading-relaxed">
-            Pick your weight or pack size and tap <strong>⚡ Quick COD Order</strong> or add multiple items to your basket.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-3xl border border-tea-deep/10 shadow-2xs space-y-3">
-          <span class="inline-flex w-9 h-9 rounded-xl bg-tea-deep text-gold-warm font-serif font-bold items-center justify-center">
-            2
-          </span>
-          <h3 class="font-serif text-lg font-bold text-tea-deep">Tap Your Darjeeling Zone</h3>
-          <p class="text-sm text-tea-deep/75 leading-relaxed">
-            Choose Chowrasta, Zakir Hussain Rd, Lebong, Dali, Ghoom, Katapahar, or free Store Pickup.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-3xl border border-tea-deep/10 shadow-2xs space-y-3">
-          <span class="inline-flex w-9 h-9 rounded-xl bg-tea-deep text-gold-warm font-serif font-bold items-center justify-center">
-            3
-          </span>
-          <h3 class="font-serif text-lg font-bold text-tea-deep">Send Directly on WhatsApp</h3>
-          <p class="text-sm text-tea-deep/75 leading-relaxed">
-            Your itemized order opens right inside WhatsApp (+91 62954 36742)—no extra phone field needed.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-3xl border border-tea-deep/10 shadow-2xs space-y-3">
-          <span class="inline-flex w-9 h-9 rounded-xl bg-terracotta text-white font-serif font-bold items-center justify-center">
-            4
-          </span>
-          <h3 class="font-serif text-lg font-bold text-tea-deep">Pay Cash on Delivery</h3>
-          <p class="text-sm text-tea-deep/75 leading-relaxed">
-            Receive fresh provisions at your doorstep in Darjeeling—free delivery on orders above ₹500!
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Store Location & Contact Section -->
-  <section id="store-info" class="py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-7 rounded-3xl border border-tea-deep/10 shadow-2xs flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-tea-sage text-tea-deep flex items-center justify-center mb-5">
-              <i data-lucide="map-pin" class="w-6 h-6"></i>
-            </div>
-            <span class="text-xs font-bold text-terracotta uppercase tracking-wider">Store Address</span>
-            <h3 class="font-serif text-2xl font-bold text-tea-deep mt-1">Visit Us in Darjeeling</h3>
-            <p class="text-sm text-tea-deep/80 mt-3 leading-relaxed">
-              <strong>Harihar Prasad &amp; Sons</strong><br />
-              Darjeeling Town,<br />
-              Darjeeling, West Bengal – 734101
-            </p>
-          </div>
-          <a
-            href="https://maps.google.com/?q=Darjeeling+West+Bengal"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-tea-deep hover:text-terracotta transition-colors"
-          >
-            <span>VIEW ON GOOGLE MAPS</span>
-            <i data-lucide="external-link" class="w-4 h-4"></i>
-          </a>
-        </div>
-
-        <div class="bg-white p-7 rounded-3xl border border-tea-deep/10 shadow-2xs flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-gold-light text-tea-deep flex items-center justify-center mb-5">
-              <i data-lucide="clock" class="w-6 h-6"></i>
-            </div>
-            <span class="text-xs font-bold text-terracotta uppercase tracking-wider">Delivery &amp; Shop Hours</span>
-            <h3 class="font-serif text-2xl font-bold text-tea-deep mt-1">Open All Week</h3>
-            <div class="mt-4 space-y-2.5 text-sm">
-              <div class="flex justify-between py-1.5 border-b border-tea-deep/10 text-tea-deep/80">
-                <span>Monday – Saturday</span>
-                <span class="font-bold text-tea-deep">8:30 AM – 8:30 PM</span>
-              </div>
-              <div class="flex justify-between py-1.5 border-b border-tea-deep/10 text-tea-deep/80">
-                <span>Sunday</span>
-                <span class="font-bold text-tea-deep">9:00 AM – 7:30 PM</span>
-              </div>
-              <div class="flex justify-between py-1.5 text-tea-deep/80">
-                <span>Free Darjeeling COD</span>
-                <span class="font-bold text-terracotta">Orders &gt; ₹500</span>
-              </div>
-            </div>
-          </div>
-          <span class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-tea-deep bg-tea-sage px-3 py-2 rounded-xl w-fit">
-            <span class="w-2 h-2 rounded-full bg-tea-deep"></span>
-            FREE STORE PICKUP AVAILABLE
-          </span>
-        </div>
-
-        <div class="bg-tea-deep text-parchment p-7 rounded-3xl shadow-heritage flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-white/10 text-gold-warm flex items-center justify-center mb-5">
-              <i data-lucide="phone-call" class="w-6 h-6"></i>
-            </div>
-            <span class="text-xs font-bold text-gold-warm uppercase tracking-wider">Direct Order Desk</span>
-            <h3 class="font-serif text-2xl font-bold mt-1">Call or WhatsApp</h3>
-            <p class="text-sm text-parchment/80 mt-3 leading-relaxed">
-              Need bulk rations, fresh Darjeeling tea packs, or quick doorstep delivery? Reach us anytime.
-            </p>
-            <a
-              href="tel:+916295436742"
-              class="mt-4 inline-block text-xl font-bold text-white hover:text-gold-warm transition-colors"
-            >
-              +91 62954 36742
-            </a>
-          </div>
-          <div class="mt-6 grid grid-cols-2 gap-3">
-            <a
-              href="tel:+916295436742"
-              class="inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition-colors"
-            >
-              <i data-lucide="phone" class="w-4 h-4 text-gold-warm"></i>
-              <span>Call Store</span>
-            </a>
-            <button
-              type="button"
-              onclick="handleWhatsAppInquiry()"
-              class="inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-tea-deep font-extrabold text-xs sm:text-sm transition-all cursor-pointer"
-            >
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>WhatsApp</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-tea-deep text-parchment/85 border-t border-gold-warm/25 py-8 text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="font-semibold text-parchment">
-        Harihar Prasad &amp; Sons • Darjeeling, West Bengal • +91 62954 36742
+      <h2 class="font-serif text-xl font-bold text-tea-deep">No Matching Groceries Found</h2>
+      <p class="text-xs sm:text-sm text-charcoal-ink/75 mt-1.5">
+        Try another keyword or ask our Chawk Bazar shop directly on WhatsApp.
       </p>
-      <p>© 2026 Harihar Prasad &amp; Sons • Heritage Grocery &amp; Provisions</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="px-4 py-2.5 rounded-xl bg-parchment-warm hover:bg-tea-sage text-tea-deep text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          Show All Items
+        </button>
+        <button
+          type="button"
+          onclick="handleWhatsAppInquiry()"
+          class="px-4 py-2.5 rounded-xl bg-tea-deep text-parchment text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          Ask on WhatsApp
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Compact Store Footer -->
+  <footer class="mt-12 border-t border-parchment-border bg-white/80 py-6 text-center text-xs text-charcoal-ink/80">
+    <div class="max-w-7xl mx-auto px-4 space-y-1.5">
+      <p class="font-semibold text-tea-deep">
+        Harihar Prasad &amp; Sons • G Building, Chawk Bazar, Beside Old Rum Shop, Darjeeling • Call / WhatsApp:
+        <a href="tel:+916295436742" class="text-terracotta font-bold hover:underline">+91 62954 36742</a>
+      </p>
+      <p class="text-[11px] text-charcoal-ink/60">
+        100% Cash on Delivery across Darjeeling • Free Delivery above ₹500
+      </p>
     </div>
   </footer>
 
-  <!-- Persistent Thumb-Zone Floating Bottom Cart Dock -->
+  <!-- Persistent Floating Bottom Cart Bar -->
   <div
     id="floatingCartDock"
-    class="hidden fixed bottom-0 left-0 right-0 z-30 bg-tea-deep text-parchment border-t-2 border-gold-warm/50 px-4 pt-3 safe-pb shadow-float"
+    class="hidden fixed bottom-0 left-0 right-0 z-30 bg-tea-deep text-parchment border-t-2 border-gold-warm/50 px-3.5 sm:px-6 pt-2.5 safe-pb shadow-float"
   >
     <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div
           id="floatingCartCount"
-          class="w-11 h-11 rounded-xl bg-terracotta text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-terracotta text-white font-extrabold text-sm flex items-center justify-center shrink-0"
         >
           0
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span id="floatingCartTotal" class="font-bold text-lg text-white leading-none">₹0</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-gold-warm/20 text-gold-warm font-bold uppercase">
-              COD Basket
+            <span id="floatingCartTotal" class="font-extrabold text-base sm:text-lg text-white leading-none">₹0</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-white/15 text-gold-warm font-bold uppercase">
+              COD
             </span>
           </div>
-          <p id="floatingDeliveryHint" class="text-xs text-parchment/80 truncate mt-1">
-            Free Darjeeling delivery above ₹500
+          <p id="floatingDeliveryHint" class="text-[11px] sm:text-xs text-parchment/85 truncate mt-1">
+            Free delivery above ₹500
           </p>
         </div>
       </div>
@@ -743,14 +418,14 @@
       <button
         type="button"
         onclick="toggleCartDrawer(true)"
-        class="h-12 px-5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm flex items-center gap-2 active:scale-95 transition-all cursor-pointer shrink-0 shadow-md"
+        class="h-11 sm:h-12 px-4 sm:px-6 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer shrink-0 shadow-sm"
       >
         <span>Checkout COD →</span>
       </button>
     </div>
   </div>
 
-  <!-- Slide-Over / Mobile Bottom-Sheet Basket & COD Checkout Drawer -->
+  <!-- Slide-Over / Mobile Bottom-Sheet Cart & COD Checkout Drawer -->
   <div
     id="cartDrawerOverlay"
     class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity"
@@ -760,39 +435,39 @@
   <aside
     id="cartDrawer"
     aria-label="Grocery Basket and COD Checkout"
-    class="hidden fixed bottom-0 sm:top-0 right-0 z-50 w-full sm:max-w-md max-h-[92dvh] sm:h-full sm:max-h-full rounded-t-3xl sm:rounded-none bg-parchment text-tea-deep shadow-2xl flex flex-col border-t sm:border-t-0 sm:border-l border-tea-deep/15 animate-drawer"
+    class="hidden fixed bottom-0 sm:top-0 right-0 z-50 w-full sm:max-w-md max-h-[92dvh] sm:h-full sm:max-h-full rounded-t-3xl sm:rounded-none bg-parchment text-charcoal-ink shadow-2xl flex flex-col border-t sm:border-t-0 sm:border-l border-parchment-border animate-drawer"
   >
-    <!-- Mobile Bottom-Sheet Drag Handle -->
+    <!-- Mobile Drag Handle -->
     <div class="sm:hidden pt-2.5 pb-1 flex justify-center bg-tea-deep rounded-t-3xl shrink-0">
       <div class="w-12 h-1.5 rounded-full bg-parchment/30"></div>
     </div>
 
     <!-- Drawer Header -->
-    <div class="px-5 py-4 bg-tea-deep text-parchment flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white/10 text-gold-warm flex items-center justify-center">
+    <div class="px-5 py-3.5 bg-tea-deep text-parchment flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-white/10 text-gold-warm flex items-center justify-center">
           <i data-lucide="shopping-basket" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="font-serif text-lg font-bold leading-none">Grocery Basket &amp; COD</h3>
-          <p id="drawerItemCountText" class="text-xs text-parchment/75 mt-1">0 items in basket</p>
+          <h2 class="font-serif text-lg font-bold leading-none">Your Basket &amp; COD</h2>
+          <p id="drawerItemCountText" class="text-xs text-parchment/75 mt-1">0 items added</p>
         </div>
       </div>
       <button
         type="button"
         onclick="toggleCartDrawer(false)"
         aria-label="Close Basket"
-        class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-parchment transition-colors cursor-pointer"
+        class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-parchment transition-colors cursor-pointer"
       >
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
-    <!-- Free Darjeeling Delivery Progress Bar -->
-    <div class="px-5 py-2.5 bg-parchment-warm border-b border-tea-deep/10 shrink-0">
-      <div class="flex items-center justify-between text-xs font-semibold text-tea-deep mb-1.5">
-        <span id="freeDeliveryText">Add ₹500 more for FREE Darjeeling delivery!</span>
-        <span id="freeDeliveryPercent" class="text-terracotta font-bold">0%</span>
+    <!-- Free Delivery Progress Bar -->
+    <div class="px-5 py-2.5 bg-tea-sage border-b border-parchment-border shrink-0">
+      <div class="flex items-center justify-between text-xs font-bold text-tea-deep mb-1.5">
+        <span id="freeDeliveryText">Add ₹500 more for FREE Delivery!</span>
+        <span id="freeDeliveryPercent" class="text-terracotta">0%</span>
       </div>
       <div class="w-full h-2 bg-tea-deep/10 rounded-full overflow-hidden">
         <div
@@ -803,121 +478,97 @@
       </div>
     </div>
 
-    <!-- Drawer Body -->
-    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+      <!-- Empty Cart State -->
       <div id="emptyCartMessage" class="text-center py-10 space-y-3">
-        <div class="w-16 h-16 rounded-2xl bg-tea-sage text-tea-deep flex items-center justify-center mx-auto">
-          <i data-lucide="shopping-basket" class="w-8 h-8"></i>
+        <div class="w-14 h-14 rounded-2xl bg-tea-sage text-tea-deep flex items-center justify-center mx-auto">
+          <i data-lucide="shopping-basket" class="w-7 h-7"></i>
         </div>
-        <h4 class="font-serif text-xl font-bold text-tea-deep">Your grocery basket is empty</h4>
-        <p class="text-sm text-tea-deep/75 max-w-xs mx-auto">
-          Tap <strong>⚡ Quick COD Order</strong> or <strong>+ Add to Basket</strong> on any Darjeeling tea, rice, dal, or spice to order on WhatsApp.
+        <h3 class="font-serif text-xl font-bold text-tea-deep">Your basket is empty</h3>
+        <p class="text-xs sm:text-sm text-charcoal-ink/75 max-w-xs mx-auto">
+          Tap <strong>+ Add</strong> or <strong>Buy Now (COD)</strong> on any Darjeeling tea, dal, rice, or spice to start ordering.
         </p>
         <button
           type="button"
           onclick="toggleCartDrawer(false)"
-          class="mt-2 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-tea-deep text-parchment text-sm font-bold transition-colors cursor-pointer"
+          class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tea-deep text-parchment text-xs sm:text-sm font-bold cursor-pointer"
         >
-          Browse Groceries
+          Browse Items
         </button>
       </div>
 
+      <!-- Cart Items List -->
       <div id="cartItemsContainer" class="space-y-2.5 hidden"></div>
 
-      <!-- Streamlined Darjeeling COD Checkout Form (NO Customer Phone Number Input) -->
-      <div id="checkoutFormSection" class="hidden pt-4 border-t border-tea-deep/15 space-y-4">
+      <!-- Simple 3-Field Cash on Delivery Form (NO Customer Phone Field) -->
+      <div id="checkoutFormSection" class="hidden pt-4 border-t border-parchment-border space-y-3.5">
         <div class="flex items-center justify-between">
-          <h4 class="font-serif text-lg font-bold text-tea-deep flex items-center gap-2">
-            <i data-lucide="truck" class="w-4 h-4 text-terracotta"></i>
-            <span>Darjeeling Delivery Details</span>
-          </h4>
-          <span class="px-2.5 py-0.5 rounded-full bg-tea-sage text-tea-deep text-[11px] font-bold">
-            100% COD
+          <h3 class="font-serif text-base sm:text-lg font-bold text-tea-deep">
+            Delivery Details (Pay Cash on Delivery)
+          </h3>
+          <span class="px-2 py-0.5 rounded-md bg-tea-sage text-tea-deep text-[11px] font-extrabold">
+            COD ONLY
           </span>
         </div>
 
-        <div class="space-y-3.5">
-          <div>
-            <label for="customerName" class="block text-xs font-bold text-tea-deep uppercase tracking-wider mb-1.5">
-              Customer Name *
-            </label>
-            <input
-              type="text"
-              id="customerName"
-              autocomplete="name"
-              placeholder="Enter your full name"
-              class="w-full px-3.5 py-3 text-base sm:text-sm bg-white border border-tea-deep/20 rounded-xl text-tea-deep placeholder:text-tea-deep/40 focus:outline-none focus:border-terracotta"
-            />
-          </div>
+        <!-- Field 1: Customer Name -->
+        <div>
+          <label for="customerName" class="block text-xs font-bold text-tea-deep mb-1">
+            1. Customer Name *
+          </label>
+          <input
+            type="text"
+            id="customerName"
+            autocomplete="name"
+            placeholder="Your full name"
+            class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-parchment-border rounded-xl text-charcoal-ink placeholder:text-charcoal-ink/40 focus:outline-none focus:border-tea-deep"
+          />
+        </div>
 
-          <div>
-            <label class="block text-xs font-bold text-tea-deep uppercase tracking-wider mb-1.5">
-              Darjeeling Locality / Store Pickup *
-            </label>
-            <div id="localityChipsGrid" class="flex flex-wrap gap-1.5 mb-2"></div>
-            <select
-              id="localitySelect"
-              onchange="handleLocalityChange(this.value)"
-              aria-label="Darjeeling Locality"
-              class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-tea-deep/20 rounded-xl text-tea-deep focus:outline-none focus:border-terracotta font-medium"
-            >
-              <option value="Chowrasta / Mall Road">Chowrasta / Mall Road</option>
-              <option value="Zakir Hussain Road">Zakir Hussain Road</option>
-              <option value="Lebong">Lebong</option>
-              <option value="Dali / Batasia">Dali / Batasia</option>
-              <option value="Ghoom">Ghoom</option>
-              <option value="Katapahar">Katapahar</option>
-              <option value="Store Pickup (FREE)">Store Pickup (FREE)</option>
-            </select>
-          </div>
+        <!-- Field 2: Darjeeling Delivery Area / Pickup Chips -->
+        <div>
+          <label class="block text-xs font-bold text-tea-deep mb-1.5">
+            2. Darjeeling Delivery Area / Pickup *
+          </label>
+          <div id="localityChipsGrid" class="flex flex-wrap gap-1.5"></div>
+        </div>
 
-          <div id="addressFieldWrapper">
-            <label for="customerAddress" class="block text-xs font-bold text-tea-deep uppercase tracking-wider mb-1.5">
-              Full Address / Landmark *
-            </label>
-            <textarea
-              id="customerAddress"
-              rows="2"
-              autocomplete="street-address"
-              placeholder="House/Flat name, road, nearest landmark..."
-              class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-tea-deep/20 rounded-xl text-tea-deep placeholder:text-tea-deep/40 focus:outline-none focus:border-terracotta"
-            ></textarea>
-          </div>
-
-          <div>
-            <label for="customerNote" class="block text-xs font-bold text-tea-deep uppercase tracking-wider mb-1.5">
-              Optional Note
-            </label>
-            <input
-              type="text"
-              id="customerNote"
-              placeholder="e.g. Morning delivery, fresh grinding..."
-              class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-tea-deep/20 rounded-xl text-tea-deep placeholder:text-tea-deep/40 focus:outline-none focus:border-terracotta"
-            />
-          </div>
+        <!-- Field 3: House / Shop Name & Landmark (Auto-hidden on Store Pickup) -->
+        <div id="addressFieldWrapper">
+          <label for="customerAddress" class="block text-xs font-bold text-tea-deep mb-1">
+            3. House / Shop Name &amp; Landmark *
+          </label>
+          <textarea
+            id="customerAddress"
+            rows="2"
+            autocomplete="street-address"
+            placeholder="House/Shop name, road, nearest landmark..."
+            class="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-parchment-border rounded-xl text-charcoal-ink placeholder:text-charcoal-ink/40 focus:outline-none focus:border-tea-deep"
+          ></textarea>
         </div>
 
         <p
           id="formErrorMsg"
-          class="hidden text-xs font-semibold text-red-700 bg-red-100 border border-red-300 px-3.5 py-2.5 rounded-xl"
+          class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 px-3.5 py-2.5 rounded-xl"
         >
-          Please enter your Customer Name and Full Address / Landmark.
+          Please enter your Customer Name and House / Shop Name &amp; Landmark.
         </p>
       </div>
     </div>
 
-    <!-- Drawer Footer -->
-    <div id="cartDrawerFooter" class="hidden px-5 pt-4 safe-pb bg-white border-t border-tea-deep/10 space-y-3 shrink-0">
+    <!-- Drawer Sticky Totals & WhatsApp Submit Footer -->
+    <div id="cartDrawerFooter" class="hidden px-5 pt-3.5 safe-pb bg-white border-t border-parchment-border space-y-3 shrink-0">
       <div class="space-y-1 text-xs sm:text-sm">
-        <div class="flex justify-between text-tea-deep/75">
-          <span>Basket Subtotal</span>
+        <div class="flex justify-between text-charcoal-ink/75">
+          <span>Items Subtotal</span>
           <span id="cartSubtotal" class="font-bold text-tea-deep">₹0</span>
         </div>
-        <div class="flex justify-between text-tea-deep/75">
-          <span>Darjeeling COD Delivery</span>
+        <div class="flex justify-between text-charcoal-ink/75">
+          <span>Darjeeling Delivery</span>
           <span id="cartDeliveryFee" class="font-bold text-tea-deep">FREE</span>
         </div>
-        <div class="flex justify-between text-base font-bold text-tea-deep pt-2 border-t border-tea-deep/10">
+        <div class="flex justify-between text-base font-extrabold text-tea-deep pt-1.5 border-t border-parchment-border">
           <span>Total COD Amount</span>
           <span id="cartGrandTotal" class="text-terracotta">₹0</span>
         </div>
@@ -926,7 +577,7 @@
       <button
         type="button"
         onclick="submitCODOrderToWhatsApp()"
-        class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-tea-deep font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
+        class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-tea-deep font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
       >
         <i data-lucide="message-circle" class="w-5 h-5"></i>
         <span>Send COD Order on WhatsApp</span>
@@ -937,25 +588,25 @@
   <!-- Toast Notification Container -->
   <div
     id="toastContainer"
-    class="fixed bottom-24 left-4 sm:left-6 z-50 flex flex-col gap-2 pointer-events-none"
+    class="fixed bottom-24 left-3.5 sm:left-6 z-50 flex flex-col gap-2 pointer-events-none"
   ></div>
 
   <!-- =========================================================================
-       JAVASCRIPT: EXCLUSIVE GOOGLE SHEET SYNC (ZERO DUMMY FALLBACKS) & WHATSAPP COD
+       JAVASCRIPT: EXCLUSIVE GOOGLE SHEET SYNC, ONE-TAP VARIANT PILLS & COD
   ========================================================================== -->
   <script>
-    // 1. STORE & HARDCODED GOOGLE SHEET CONFIGURATION
+    // 1. STORE & GOOGLE SHEET CONFIGURATION
     const STORE_WHATSAPP = '916295436742';
     const SHEET_ID = '1T02CKrjJz28aCF6cXKiCTAT-Je98suFbUOf_p7EYWPI';
     const SHEET_GID = '0';
 
-    const CART_STORAGE_KEY = 'hps_cart_v1';
+    const CART_STORAGE_KEY = 'hps_cart_v2';
     const CUSTOMER_STORAGE_KEY = 'hps_customer_v1';
     const FREE_DELIVERY_THRESHOLD = 500;
-    const STANDARD_DELIVERY_FEE = 40;
+    const STANDARD_DELIVERY_FEE = 30;
 
-    const DARJEELING_ZONES = [
-      'Chowrasta / Mall Road',
+    const DARJEELING_AREAS = [
+      'Chawk Bazar / Mall Road',
       'Zakir Hussain Road',
       'Lebong',
       'Dali / Batasia',
@@ -973,16 +624,16 @@
       default: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
     };
 
-    // Strictly empty initial catalog — ZERO hardcoded dummy fallback products
+    // Strictly empty initial array — ZERO hardcoded dummy fallback products
     let PRODUCTS = [];
 
-    let state = {
+    const state = {
       selectedCategory: 'All Items',
       searchQuery: '',
-      selectedVariants: {},
+      selectedVariantIndex: {},
+      selectedArea: DARJEELING_AREAS[0],
       cart: [],
       isLoading: true,
-      loadError: null,
     };
 
     function getCategoryImage(category) {
@@ -1025,7 +676,7 @@
       }
     }
 
-    function triggerHaptic(ms = 15) {
+    function triggerHaptic(ms = 14) {
       if (navigator && typeof navigator.vibrate === 'function') {
         try {
           navigator.vibrate(ms);
@@ -1034,7 +685,69 @@
     }
 
     // ==========================================
-    // 2. LOCAL STORAGE HELPERS
+    // 2. EXPLICIT PER-VARIANT PRICING PARSER
+    // ==========================================
+    function buildParsedVariants(rawVariantsStr, basePrice, baseMrp) {
+      const rawParts = String(rawVariantsStr || '')
+        .split('|')
+        .map((v) => v.trim())
+        .filter(Boolean);
+
+      if (rawParts.length === 0) {
+        return [{ label: 'Standard', price: basePrice, mrp: baseMrp > basePrice ? baseMrp : 0 }];
+      }
+
+      return rawParts.map((part) => {
+        // Matches: "Label: Price/MRP" or "Label: Price" (with optional ₹ or commas)
+        const match = part.match(
+          /^(.+?)\s*(?:[:=]|-\s*₹)\s*₹?\s*(\d+(?:,\d+)*(?:\.\d+)?)(?:\s*\/\s*₹?\s*(\d+(?:,\d+)*(?:\.\d+)?))?\s*$/
+        );
+
+        if (match) {
+          const cleanLabel = match[1].trim();
+          const customPrice = Math.round(parseFloat(match[2].replace(/,/g, '')));
+          const customMrpRaw = match[3]
+            ? Math.round(parseFloat(match[3].replace(/,/g, '')))
+            : 0;
+
+          const resolvedPrice = customPrice > 0 ? customPrice : basePrice;
+          const resolvedMrp =
+            customMrpRaw > resolvedPrice
+              ? customMrpRaw
+              : !match[3] && baseMrp > resolvedPrice
+              ? baseMrp
+              : 0;
+
+          return {
+            label: cleanLabel,
+            price: resolvedPrice,
+            mrp: resolvedMrp,
+          };
+        }
+
+        // Plain label without explicit price -> use row's base Price & MRP (no auto-multiplication)
+        return {
+          label: part,
+          price: basePrice,
+          mrp: baseMrp > basePrice ? baseMrp : 0,
+        };
+      });
+    }
+
+    function getActiveVariantObj(product) {
+      if (!product || !Array.isArray(product.variantOptions) || product.variantOptions.length === 0) {
+        return {
+          label: 'Standard',
+          price: product ? product.price : 0,
+          mrp: product ? product.mrp : 0,
+        };
+      }
+      const idx = state.selectedVariantIndex[product.id] ?? 0;
+      return product.variantOptions[idx] || product.variantOptions[0];
+    }
+
+    // ==========================================
+    // 3. LOCAL STORAGE HELPERS (Cart & Customer Autofill)
     // ==========================================
     function loadCartFromStorage() {
       try {
@@ -1062,29 +775,27 @@
         if (data && typeof data === 'object') {
           const nameEl = document.getElementById('customerName');
           const addrEl = document.getElementById('customerAddress');
-          const locEl = document.getElementById('localitySelect');
-          const noteEl = document.getElementById('customerNote');
           if (nameEl && data.name) nameEl.value = data.name;
           if (addrEl && data.address) addrEl.value = data.address;
-          if (noteEl && data.note) noteEl.value = data.note;
-          if (locEl && data.locality && DARJEELING_ZONES.includes(data.locality)) {
-            locEl.value = data.locality;
+          const savedArea = data.area || data.locality;
+          if (savedArea && DARJEELING_AREAS.includes(savedArea)) {
+            state.selectedArea = savedArea;
           }
         }
       } catch (e) {}
     }
 
-    function saveCustomerDetails(name, locality, address, note) {
+    function saveCustomerDetails(name, area, address) {
       try {
         localStorage.setItem(
           CUSTOMER_STORAGE_KEY,
-          JSON.stringify({ name, locality, address, note })
+          JSON.stringify({ name, area, address })
         );
       } catch (e) {}
     }
 
     // ==========================================
-    // 3. FLEXIBLE GOOGLE SHEET HEADER & ROW PARSING
+    // 4. FLEXIBLE GOOGLE SHEET PARSER
     // ==========================================
     function parsePriceValue(val) {
       if (typeof val === 'number') return isFinite(val) ? val : 0;
@@ -1136,11 +847,10 @@
       const mrp = mrpParsed > price ? mrpParsed : 0;
 
       const rawVariants = String(rawObj.variants || '').trim();
-      const variants = rawVariants
-        ? rawVariants.split('|').map((v) => v.trim()).filter(Boolean)
-        : ['Standard'];
+      const variantOptions = buildParsedVariants(rawVariants, price, mrp);
+      const variants = variantOptions.map((v) => v.label);
 
-      const badge = String(rawObj.badge || 'Fresh Stock').trim();
+      const badge = String(rawObj.badge || '').trim();
 
       const rawImg = String(rawObj.image || '').trim();
       const isValidHttpImg = rawImg.startsWith('http://') || rawImg.startsWith('https://');
@@ -1159,6 +869,7 @@
         price,
         mrp,
         variants,
+        variantOptions,
         badge,
         image,
         inStock,
@@ -1166,7 +877,6 @@
       };
     }
 
-    // RFC-4180 CSV Parser for backup CSV endpoints
     function parseCsvText(csvText) {
       const rows = [];
       let currentRow = [];
@@ -1234,7 +944,7 @@
     }
 
     // ==========================================
-    // 4. GOOGLE SHEET LOADER (JSONP + DUAL CSV BACKUP)
+    // 5. EXCLUSIVE GOOGLE SHEET SYNC (JSONP + DUAL CSV BACKUP)
     // ==========================================
     let syncAttemptToken = 0;
     let jsonpTimeoutHandle = null;
@@ -1243,26 +953,30 @@
     function updateSheetStatusUI(mode, text) {
       const dot = document.getElementById('sheetStatusDot');
       const label = document.getElementById('sheetStatusText');
+      const refreshIcon = document.getElementById('refreshIcon');
       if (!dot || !label) return;
 
       label.textContent = text;
       if (mode === 'loading') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+        if (refreshIcon) refreshIcon.classList.add('animate-spin');
       } else if (mode === 'live') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-600';
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-red-500';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-red-500';
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
       }
     }
 
     function applyLoadedProducts(loadedList) {
       PRODUCTS = loadedList;
       state.isLoading = false;
-      state.loadError = null;
 
       PRODUCTS.forEach((p) => {
-        if (!state.selectedVariants[p.id] || !p.variants.includes(state.selectedVariants[p.id])) {
-          state.selectedVariants[p.id] = p.variants[0] || 'Standard';
+        const currentIdx = state.selectedVariantIndex[p.id];
+        if (currentIdx === undefined || currentIdx < 0 || currentIdx >= p.variantOptions.length) {
+          state.selectedVariantIndex[p.id] = 0;
         }
       });
 
@@ -1271,7 +985,7 @@
       if (skeleton) skeleton.classList.add('hidden');
       if (errState) errState.classList.add('hidden');
 
-      updateSheetStatusUI('live', `Live Sheet (${PRODUCTS.length} items)`);
+      updateSheetStatusUI('live', `Live Sheet Synced (${PRODUCTS.length})`);
       renderCategoryTabs();
       renderProducts();
     }
@@ -1279,7 +993,6 @@
     function showSheetFailureState(reasonText) {
       PRODUCTS = [];
       state.isLoading = false;
-      state.loadError = reasonText;
 
       const skeleton = document.getElementById('skeletonGrid');
       const grid = document.getElementById('productGrid');
@@ -1293,17 +1006,17 @@
       if (emptySearch) emptySearch.classList.add('hidden');
       if (errState) errState.classList.remove('hidden');
       if (reasonEl && reasonText) reasonEl.innerHTML = reasonText;
-      if (countLabel) countLabel.textContent = '0 ITEMS LOADED FROM GOOGLE SHEET';
+      if (countLabel) countLabel.textContent = '0 items loaded';
 
-      updateSheetStatusUI('error', 'Sheet Sync Failed');
+      updateSheetStatusUI('error', 'Sync Offline');
       refreshIcons();
     }
 
     async function fetchCsvBackupEndpoints(token) {
       const ts = Date.now();
       const endpoints = [
-        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}&_=${ts}`,
-        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}&_=${ts}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}&t=${ts}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}&t=${ts}`,
       ];
 
       for (const url of endpoints) {
@@ -1321,18 +1034,17 @@
             return;
           }
         } catch (err) {
-          // Try next endpoint
+          // Try next backup endpoint
         }
       }
 
       if (token === syncAttemptToken) {
         showSheetFailureState(
-          'Could not read items from your Google Sheet. Please verify that the sheet is shared as <strong class="text-tea-deep">"Anyone with the link (Viewer)"</strong> and has rows with <code class="text-xs bg-parchment-warm px-1.5 py-0.5 rounded">Product Name</code> &amp; <code class="text-xs bg-parchment-warm px-1.5 py-0.5 rounded">Price</code>.'
+          'Could not read items from your Google Sheet. Please verify your internet connection and ensure the sheet is shared as <strong>"Anyone with the link (Viewer)"</strong>.'
         );
       }
     }
 
-    // Global JSONP Callback for Google Visualization API
     window.handleGoogleSheetGviz = function (response) {
       if (jsonpTimeoutHandle) {
         clearTimeout(jsonpTimeoutHandle);
@@ -1356,7 +1068,6 @@
           ['name', 'price', 'category', 'id'].includes(h)
         );
 
-        // Fallback if Google treated row 1 as data instead of column labels
         if (!hasRecognizedHeaders && rows.length > 0 && Array.isArray(rows[0].c)) {
           normalizedHeaders = rows[0].c.map((cell, idx) =>
             normalizeHeaderKey(cell && cell.v != null ? cell.v : `col_${idx}`)
@@ -1393,13 +1104,12 @@
       }
     };
 
-    function loadCatalogFromGoogleSheet(isManualRefresh = false) {
+    window.loadCatalogFromGoogleSheet = function (isManualRefresh = false) {
       syncAttemptToken += 1;
       const currentToken = syncAttemptToken;
 
       state.isLoading = true;
-      state.loadError = null;
-      updateSheetStatusUI('loading', 'Syncing Store Sheet...');
+      updateSheetStatusUI('loading', 'Syncing Sheet...');
 
       const skeleton = document.getElementById('skeletonGrid');
       const grid = document.getElementById('productGrid');
@@ -1420,7 +1130,7 @@
       }, 4500);
 
       const script = document.createElement('script');
-      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:handleGoogleSheetGviz&gid=${SHEET_GID}&_=${Date.now()}`;
+      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:handleGoogleSheetGviz&gid=${SHEET_GID}&t=${Date.now()}`;
       script.async = true;
       script.onerror = () => {
         if (jsonpTimeoutHandle) clearTimeout(jsonpTimeoutHandle);
@@ -1435,54 +1145,27 @@
       if (isManualRefresh) {
         showToast('Refreshing store items from Google Sheet...');
       }
-    }
+    };
 
     // ==========================================
-    // 5. INITIALIZATION & SCROLL PROGRESS
+    // 6. INITIALIZATION & SEARCH
     // ==========================================
     document.addEventListener('DOMContentLoaded', () => {
       loadCartFromStorage();
       loadSavedCustomer();
-      renderLocalityChips();
-      handleLocalityChange(document.getElementById('localitySelect')?.value || DARJEELING_ZONES[0], false);
+      selectDeliveryArea(state.selectedArea, false);
       renderCart();
       setupSearchListeners();
-      initScrollEffects();
       refreshIcons();
 
       // Load live catalog exclusively from Google Sheet
-      loadCatalogFromGoogleSheet(false);
+      window.loadCatalogFromGoogleSheet(false);
     });
 
-    function initScrollEffects() {
-      const progressBar = document.getElementById('scrollProgressBar');
-      const header = document.getElementById('mainHeader');
-
-      window.addEventListener(
-        'scroll',
-        () => {
-          const scrollY = window.scrollY;
-          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollY / maxScroll) * 100)) : 0;
-
-          if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
-          if (header) header.classList.toggle('shadow-md', scrollY > 30);
-        },
-        { passive: true }
-      );
-    }
-
-    // ==========================================
-    // 6. CATALOG FILTERING & RENDERING
-    // ==========================================
-    let cardObserver = null;
-
     function setupSearchListeners() {
-      const inputs = [
-        document.getElementById('navSearchInput'),
-        document.getElementById('mobileSearchInput'),
-        document.getElementById('catalogSearchInput'),
-      ].filter(Boolean);
+      const desktopInput = document.getElementById('desktopSearchInput');
+      const mobileInput = document.getElementById('mobileSearchInput');
+      const inputs = [desktopInput, mobileInput].filter(Boolean);
 
       inputs.forEach((input) => {
         input.addEventListener('input', (e) => {
@@ -1491,36 +1174,37 @@
           inputs.forEach((other) => {
             if (other !== e.target) other.value = val;
           });
-          const clearBtn = document.getElementById('clearSearchBtn');
-          if (clearBtn) clearBtn.classList.toggle('hidden', !val.trim());
+          const hasText = val.trim().length > 0;
+          document.getElementById('desktopClearSearchBtn')?.classList.toggle('hidden', !hasText);
+          document.getElementById('mobileClearSearchBtn')?.classList.toggle('hidden', !hasText);
           renderProducts();
         });
       });
     }
 
-    function clearSearch() {
+    window.clearSearch = function () {
       state.searchQuery = '';
-      ['navSearchInput', 'mobileSearchInput', 'catalogSearchInput'].forEach((id) => {
+      ['desktopSearchInput', 'mobileSearchInput'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
-      const clearBtn = document.getElementById('clearSearchBtn');
-      if (clearBtn) clearBtn.classList.add('hidden');
+      document.getElementById('desktopClearSearchBtn')?.classList.add('hidden');
+      document.getElementById('mobileClearSearchBtn')?.classList.add('hidden');
       renderProducts();
-    }
+    };
 
-    function resetAllFilters() {
+    window.resetAllFilters = function () {
       state.selectedCategory = 'All Items';
-      clearSearch();
+      window.clearSearch();
       renderCategoryTabs();
       renderProducts();
-    }
+    };
 
-    function selectCategory(cat) {
+    window.selectCategory = function (cat) {
       state.selectedCategory = cat;
       renderCategoryTabs();
       renderProducts();
-    }
+    };
 
     function renderCategoryTabs() {
       const container = document.getElementById('categoryTabs');
@@ -1538,10 +1222,10 @@
             <button
               type="button"
               onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
                 active
-                  ? 'bg-tea-deep text-parchment shadow-sm'
-                  : 'bg-white text-tea-deep border border-tea-deep/15 hover:border-terracotta'
+                  ? 'bg-tea-deep text-parchment shadow-2xs'
+                  : 'bg-white text-tea-deep border border-parchment-border hover:border-tea-deep'
               }"
             >
               ${escapeHtml(cat)}
@@ -1551,10 +1235,17 @@
         .join('');
     }
 
-    function handleVariantChange(productId, value) {
-      state.selectedVariants[productId] = value;
-      renderProducts();
-    }
+    // ==========================================
+    // 7. PRODUCT GRID WITH ONE-TAP VARIANT PILLS & INLINE STEPPER
+    // ==========================================
+    window.selectVariantPill = function (productId, variantIdx) {
+      const idx = Number(variantIdx);
+      if (!Number.isNaN(idx) && idx >= 0) {
+        triggerHaptic(10);
+        state.selectedVariantIndex[productId] = idx;
+        renderProducts();
+      }
+    };
 
     function renderProducts() {
       const grid = document.getElementById('productGrid');
@@ -1589,8 +1280,8 @@
       if (countLabel) {
         countLabel.textContent =
           filtered.length === PRODUCTS.length
-            ? `SHOWING ALL ${PRODUCTS.length} ITEMS FROM STORE SHEET`
-            : `SHOWING ${filtered.length} OF ${PRODUCTS.length} ITEMS`;
+            ? `Showing all ${PRODUCTS.length} items`
+            : `Showing ${filtered.length} of ${PRODUCTS.length} items`;
       }
 
       if (filtered.length === 0) {
@@ -1604,68 +1295,80 @@
       if (emptySearch) emptySearch.classList.add('hidden');
 
       grid.innerHTML = filtered
-        .map((product, idx) => {
-          const activeVariant = state.selectedVariants[product.id] || product.variants[0] || 'Standard';
-          const showVariantSelect =
-            Array.isArray(product.variants) &&
-            !(product.variants.length === 1 && product.variants[0] === 'Standard');
+        .map((product) => {
+          const selectedIdx = state.selectedVariantIndex[product.id] ?? 0;
+          const activeVariantObj = getActiveVariantObj(product);
+          const activeVariantLabel = activeVariantObj.label;
+          const activePrice = activeVariantObj.price;
+          const activeMrp = activeVariantObj.mrp;
 
-          const cartKey = `${product.id}::${activeVariant}`;
+          const showVariantPills =
+            Array.isArray(product.variantOptions) &&
+            !(product.variantOptions.length === 1 && product.variantOptions[0].label === 'Standard');
+
+          const cartKey = `${product.id}::${activeVariantLabel}`;
           const existingItem = state.cart.find((item) => item.key === cartKey);
           const qty = existingItem ? existingItem.qty : 0;
 
           const fallbackImg = getCategoryImage(product.category);
           const discountPct =
-            product.mrp > product.price
-              ? Math.round(((product.mrp - product.price) / product.mrp) * 100)
+            activeMrp > activePrice
+              ? Math.round(((activeMrp - activePrice) / activeMrp) * 100)
               : 0;
 
           return `
             <article
-              style="transition-delay: ${Math.min(idx % 4, 3) * 50}ms"
-              class="product-card bg-white rounded-3xl border border-tea-deep/10 overflow-hidden flex flex-col justify-between group hover:border-terracotta/50 hover:shadow-heritage ${
+              class="bg-white rounded-2xl border border-parchment-border overflow-hidden flex flex-col justify-between shadow-card hover:border-tea-deep/40 transition-all ${
                 !product.inStock ? 'opacity-75' : ''
               }"
             >
               <div>
+                <!-- Product Photo -->
                 <div class="relative aspect-[4/3] bg-parchment-warm overflow-hidden">
                   <img
                     src="${escapeHtml(product.image)}"
                     onerror="this.onerror=null;this.src='${fallbackImg}';"
                     alt="${escapeHtml(product.name)}"
                     loading="lazy"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
-                      !product.inStock ? 'grayscale' : ''
-                    }"
+                    class="w-full h-full object-cover ${!product.inStock ? 'grayscale' : ''}"
                   />
-                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-tea-deep/90 text-gold-warm text-[11px] font-bold">
-                    ${escapeHtml(product.badge)}
-                  </span>
+                  ${
+                    product.badge
+                      ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-tea-deep/90 text-gold-warm text-[10px] font-bold">
+                          ${escapeHtml(product.badge)}
+                        </span>`
+                      : ''
+                  }
                   ${
                     discountPct > 0
-                      ? `<span class="absolute top-3 right-3 px-2 py-0.5 rounded-lg bg-terracotta text-white text-[11px] font-bold">
+                      ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-terracotta text-white text-[10px] font-extrabold">
                           ${discountPct}% OFF
                         </span>`
                       : ''
                   }
-                  <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg ${
-                    product.inStock ? 'bg-parchment/95 text-tea-deep' : 'bg-red-600 text-white'
-                  } text-[10px] font-extrabold shadow-2xs">
-                    ${product.inStock ? 'COD AVAILABLE' : 'OUT OF STOCK'}
-                  </span>
+                  ${
+                    !product.inStock
+                      ? `<span class="absolute inset-0 bg-black/45 flex items-center justify-center">
+                          <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-extrabold">
+                            OUT OF STOCK
+                          </span>
+                        </span>`
+                      : ''
+                  }
                 </div>
 
-                <div class="p-4 sm:p-5 pb-3 space-y-2.5">
+                <!-- Product Details & One-Tap Pack Size Pills -->
+                <div class="p-3 sm:p-4 pb-2 space-y-2">
                   <div>
-                    <p class="text-[11px] font-bold text-terracotta uppercase tracking-wider">
+                    <p class="text-[10px] font-bold text-tea-mid uppercase tracking-wider truncate">
                       ${escapeHtml(product.category)}
                     </p>
-                    <h3 class="font-serif text-lg font-bold text-tea-deep mt-0.5 leading-snug">
+                    <h2 class="font-bold text-sm sm:text-base text-charcoal-ink leading-snug line-clamp-2 mt-0.5">
                       ${escapeHtml(product.name)}
-                    </h3>
+                    </h2>
                     ${
                       product.description
-                        ? `<p class="text-xs text-tea-deep/70 mt-1 line-clamp-2 leading-relaxed">${escapeHtml(
+                        ? `<p class="hidden sm:block text-xs text-charcoal-ink/65 mt-1 line-clamp-2 leading-relaxed">${escapeHtml(
                             product.description
                           )}</p>`
                         : ''
@@ -1673,44 +1376,44 @@
                   </div>
 
                   ${
-                    showVariantSelect
-                      ? `<div>
-                          <label class="block text-[10px] font-bold text-tea-deep/60 uppercase mb-1">
-                            Select Weight / Pack Size
-                          </label>
-                          <select
-                            onchange="handleVariantChange('${escapeHtml(product.id)}', this.value)"
-                            ${!product.inStock ? 'disabled' : ''}
-                            class="w-full px-3 py-2 text-xs font-semibold bg-parchment border border-tea-deep/15 rounded-xl text-tea-deep focus:outline-none focus:border-terracotta"
-                          >
-                            ${product.variants
-                              .map(
-                                (v) =>
-                                  `<option value="${escapeHtml(v)}" ${
-                                    v === activeVariant ? 'selected' : ''
-                                  }>${escapeHtml(v)}</option>`
-                              )
+                    showVariantPills
+                      ? `<div class="pt-0.5">
+                          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Select pack size">
+                            ${product.variantOptions
+                              .map((vObj, vIdx) => {
+                                const isSelected = vIdx === selectedIdx;
+                                return `
+                                  <button
+                                    type="button"
+                                    ${!product.inStock ? 'disabled' : ''}
+                                    onclick="selectVariantPill('${escapeHtml(product.id)}', ${vIdx})"
+                                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                                      isSelected
+                                        ? 'bg-tea-deep text-parchment ring-1 ring-tea-deep'
+                                        : 'bg-parchment text-tea-deep border border-parchment-border hover:border-tea-deep'
+                                    }"
+                                  >
+                                    ${escapeHtml(vObj.label)}
+                                  </button>
+                                `;
+                              })
                               .join('')}
-                          </select>
+                          </div>
                         </div>`
                       : ''
                   }
                 </div>
               </div>
 
-              <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 space-y-3">
-                <div class="flex items-baseline justify-between">
-                  <div>
-                    <span class="text-lg sm:text-xl font-extrabold text-tea-deep">₹${formatINR(product.price)}</span>
-                    ${
-                      product.mrp > product.price
-                        ? `<span class="text-xs text-tea-deep/45 line-through ml-1.5">₹${formatINR(
-                            product.mrp
-                          )}</span>`
-                        : ''
-                    }
-                  </div>
-                  <span class="text-[11px] font-semibold text-tea-mid">Doorstep COD</span>
+              <!-- Price + Inline Add/Stepper + Buy Now (COD) -->
+              <div class="p-3 sm:p-4 pt-1.5 space-y-2">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-base sm:text-lg font-extrabold text-tea-deep">₹${formatINR(activePrice)}</span>
+                  ${
+                    activeMrp > activePrice
+                      ? `<span class="text-xs text-charcoal-ink/45 line-through">₹${formatINR(activeMrp)}</span>`
+                      : ''
+                  }
                 </div>
 
                 ${
@@ -1718,48 +1421,47 @@
                     ? `<button
                         type="button"
                         disabled
-                        class="w-full py-2.5 rounded-xl bg-parchment-warm text-tea-deep/50 text-xs font-bold cursor-not-allowed"
+                        class="w-full h-9 rounded-xl bg-parchment-warm text-charcoal-ink/45 text-xs font-bold cursor-not-allowed"
                       >
-                        CURRENTLY OUT OF STOCK
+                        Out of Stock
                       </button>`
-                    : `<div class="grid grid-cols-12 gap-2">
+                    : `<div class="grid grid-cols-2 gap-1.5">
                         ${
                           qty === 0
                             ? `<button
                                 type="button"
                                 onclick="addToCart('${escapeHtml(product.id)}')"
-                                class="col-span-6 h-10 rounded-xl bg-tea-sage hover:bg-tea-deep/15 text-tea-deep text-xs font-bold flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
+                                class="h-9 sm:h-10 rounded-xl bg-tea-sage hover:bg-tea-deep/15 text-tea-deep border border-tea-deep/15 text-xs font-extrabold flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
                               >
-                                <i data-lucide="plus" class="w-3.5 h-3.5 text-terracotta"></i>
-                                <span>Add to Basket</span>
+                                <span>+ Add</span>
                               </button>`
-                            : `<div class="col-span-6 h-10 inline-flex items-center justify-between bg-tea-sage border border-tea-deep/20 rounded-xl px-1.5">
+                            : `<div class="h-9 sm:h-10 inline-flex items-center justify-between bg-tea-deep text-parchment rounded-xl px-1.5">
                                 <button
                                   type="button"
                                   onclick="updateCartItemQty('${encodeURIComponent(cartKey)}', -1)"
                                   aria-label="Decrease quantity"
-                                  class="w-7 h-7 rounded-lg bg-white text-tea-deep hover:bg-parchment-warm flex items-center justify-center cursor-pointer shadow-2xs"
+                                  class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer font-bold"
                                 >
-                                  <i data-lucide="minus" class="w-3 h-3"></i>
+                                  −
                                 </button>
-                                <span class="text-xs font-extrabold text-tea-deep">${qty}</span>
+                                <span class="text-xs font-extrabold">${qty}</span>
                                 <button
                                   type="button"
                                   onclick="updateCartItemQty('${encodeURIComponent(cartKey)}', 1)"
                                   aria-label="Increase quantity"
-                                  class="w-7 h-7 rounded-lg bg-tea-deep text-parchment flex items-center justify-center cursor-pointer"
+                                  class="w-7 h-7 rounded-lg bg-terracotta hover:bg-terracotta-dark text-white flex items-center justify-center cursor-pointer font-bold"
                                 >
-                                  <i data-lucide="plus" class="w-3 h-3"></i>
+                                  +
                                 </button>
                               </div>`
                         }
 
                         <button
                           type="button"
-                          onclick="quickCODOrder('${escapeHtml(product.id)}')"
-                          class="col-span-6 h-10 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs flex items-center justify-center gap-1 shadow-2xs transition-all active:scale-95 cursor-pointer"
+                          onclick="buyNowCOD('${escapeHtml(product.id)}')"
+                          class="h-9 sm:h-10 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-extrabold text-[11px] sm:text-xs flex items-center justify-center px-1.5 transition-all active:scale-95 cursor-pointer"
                         >
-                          <span>⚡ Quick COD Order</span>
+                          Buy Now (COD)
                         </button>
                       </div>`
                 }
@@ -1770,35 +1472,12 @@
         .join('');
 
       refreshIcons();
-      attachCardRevealObserver();
-    }
-
-    function attachCardRevealObserver() {
-      const cards = document.querySelectorAll('.product-card');
-      if (cardObserver) cardObserver.disconnect();
-      cardObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-              cardObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-      cards.forEach((card) => cardObserver.observe(card));
     }
 
     // ==========================================
-    // 7. BASKET, QUICK COD & DARJEELING ZONES
+    // 8. CART, BUY NOW (COD) & DELIVERY AREAS
     // ==========================================
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      if (menu) menu.classList.toggle('hidden');
-    }
-
-    function toggleCartDrawer(open) {
+    window.toggleCartDrawer = function (open) {
       const drawer = document.getElementById('cartDrawer');
       const overlay = document.getElementById('cartDrawerOverlay');
       if (!drawer || !overlay) return;
@@ -1813,27 +1492,30 @@
         document.body.style.overflow = '';
       }
       refreshIcons();
-    }
+    };
 
-    function addToCart(productId) {
+    window.addToCart = function (productId) {
       const product = PRODUCTS.find((p) => p.id === productId);
       if (!product || !product.inStock) return;
 
-      triggerHaptic(15);
+      triggerHaptic(14);
 
-      const variant = state.selectedVariants[product.id] || product.variants[0] || 'Standard';
+      const variantObj = getActiveVariantObj(product);
+      const variant = variantObj.label;
+      const unitPrice = variantObj.price;
       const key = `${product.id}::${variant}`;
       const existing = state.cart.find((item) => item.key === key);
 
       if (existing) {
         existing.qty += 1;
+        existing.price = unitPrice;
       } else {
         state.cart.push({
           key,
           productId: product.id,
           name: product.name,
           variant,
-          price: product.price,
+          price: unitPrice,
           image: product.image,
           qty: 1,
         });
@@ -1842,16 +1524,19 @@
       saveCartToStorage();
       renderProducts();
       renderCart();
-      showToast(`Added ${product.name} to Basket`);
-    }
+      const variantHint = variant && variant !== 'Standard' ? ` (${variant})` : '';
+      showToast(`Added ${product.name}${variantHint}`);
+    };
 
-    function quickCODOrder(productId) {
+    window.buyNowCOD = function (productId) {
       const product = PRODUCTS.find((p) => p.id === productId);
       if (!product || !product.inStock) return;
 
-      triggerHaptic(22);
+      triggerHaptic(20);
 
-      const variant = state.selectedVariants[product.id] || product.variants[0] || 'Standard';
+      const variantObj = getActiveVariantObj(product);
+      const variant = variantObj.label;
+      const unitPrice = variantObj.price;
       const key = `${product.id}::${variant}`;
       const existing = state.cart.find((item) => item.key === key);
 
@@ -1861,7 +1546,7 @@
           productId: product.id,
           name: product.name,
           variant,
-          price: product.price,
+          price: unitPrice,
           image: product.image,
           qty: 1,
         });
@@ -1870,17 +1555,17 @@
         renderCart();
       }
 
-      toggleCartDrawer(true);
+      window.toggleCartDrawer(true);
 
       setTimeout(() => {
         const nameEl = document.getElementById('customerName');
         if (nameEl && !nameEl.value.trim()) {
           nameEl.focus();
         }
-      }, 280);
-    }
+      }, 260);
+    };
 
-    function updateCartItemQty(encodedKey, delta) {
+    window.updateCartItemQty = function (encodedKey, delta) {
       const key = decodeURIComponent(encodedKey);
       const index = state.cart.findIndex((item) => item.key === key);
       if (index === -1) return;
@@ -1896,9 +1581,9 @@
       saveCartToStorage();
       renderProducts();
       renderCart();
-    }
+    };
 
-    function removeCartItem(encodedKey) {
+    window.removeCartItem = function (encodedKey) {
       const key = decodeURIComponent(encodedKey);
       const index = state.cart.findIndex((item) => item.key === key);
       if (index === -1) return;
@@ -1909,56 +1594,47 @@
       renderProducts();
       renderCart();
       showToast(`Removed ${removedName}`);
-    }
+    };
 
-    function renderLocalityChips() {
-      const container = document.getElementById('localityChipsGrid');
-      const select = document.getElementById('localitySelect');
-      if (!container || !select) return;
-
-      const currentVal = select.value;
-      container.innerHTML = DARJEELING_ZONES.map((loc) => {
-        const active = loc === currentVal;
-        return `
-          <button
-            type="button"
-            onclick="handleLocalityChange('${loc.replace(/'/g, "\\'")}')"
-            class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-              active
-                ? 'bg-tea-deep text-parchment font-bold'
-                : 'bg-white border border-tea-deep/15 text-tea-deep hover:border-terracotta'
-            }"
-          >
-            ${escapeHtml(loc)}
-          </button>
-        `;
-      }).join('');
-    }
-
-    function handleLocalityChange(newLocality, shouldRenderCart = true) {
-      const select = document.getElementById('localitySelect');
-      const addressWrapper = document.getElementById('addressFieldWrapper');
-      if (select && newLocality) {
-        select.value = newLocality;
+    window.selectDeliveryArea = function (area, shouldRenderCart = true) {
+      if (area && DARJEELING_AREAS.includes(area)) {
+        state.selectedArea = area;
       }
 
-      const activeLocality = select ? select.value : DARJEELING_ZONES[0];
-      const isPickup = activeLocality.startsWith('Store Pickup');
+      const isPickup = state.selectedArea.startsWith('Store Pickup');
+      const addressWrapper = document.getElementById('addressFieldWrapper');
       if (addressWrapper) {
         addressWrapper.classList.toggle('hidden', isPickup);
       }
 
-      renderLocalityChips();
+      const container = document.getElementById('localityChipsGrid');
+      if (container) {
+        container.innerHTML = DARJEELING_AREAS.map((loc) => {
+          const active = loc === state.selectedArea;
+          return `
+            <button
+              type="button"
+              onclick="selectDeliveryArea('${loc.replace(/'/g, "\\'")}')"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                active
+                  ? 'bg-tea-deep text-parchment shadow-2xs'
+                  : 'bg-white border border-parchment-border text-tea-deep hover:border-tea-deep'
+              }"
+            >
+              ${escapeHtml(loc)}
+            </button>
+          `;
+        }).join('');
+      }
+
       if (shouldRenderCart) renderCart();
-    }
+    };
 
     function getCartTotals() {
       const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
       const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      const localitySelect = document.getElementById('localitySelect');
-      const locality = localitySelect ? localitySelect.value : DARJEELING_ZONES[0];
-      const isPickup = locality.startsWith('Store Pickup');
+      const area = state.selectedArea;
+      const isPickup = area.startsWith('Store Pickup');
 
       const deliveryFee =
         subtotal === 0 || isPickup || subtotal >= FREE_DELIVERY_THRESHOLD
@@ -1969,7 +1645,7 @@
       return {
         totalItems,
         subtotal,
-        locality,
+        area,
         isPickup,
         deliveryFee,
         grandTotal,
@@ -1986,25 +1662,26 @@
       if (drawerCountText) {
         drawerCountText.textContent = `${totals.totalItems} ${
           totals.totalItems === 1 ? 'item' : 'items'
-        } in basket`;
+        } added`;
       }
 
+      // Floating Bottom Bar
       const floatingDock = document.getElementById('floatingCartDock');
       if (floatingDock) {
         if (totals.totalItems > 0) {
           floatingDock.classList.remove('hidden');
           document.getElementById('floatingCartCount').textContent = totals.totalItems;
-          document.getElementById('floatingCartTotal').textContent = `₹${formatINR(totals.grandTotal)}`;
+          document.getElementById('floatingCartTotal').textContent = `₹${formatINR(totals.subtotal)}`;
 
           const hintEl = document.getElementById('floatingDeliveryHint');
           if (hintEl) {
             if (totals.isPickup) {
-              hintEl.textContent = 'Store Pickup at Harihar Prasad & Sons (FREE)';
-            } else if (totals.deliveryFee === 0) {
-              hintEl.textContent = 'FREE Darjeeling COD Delivery unlocked!';
+              hintEl.textContent = 'Store Pickup at Chawk Bazar (FREE)';
+            } else if (totals.subtotal >= FREE_DELIVERY_THRESHOLD) {
+              hintEl.textContent = 'FREE Delivery Unlocked!';
             } else {
               const diff = FREE_DELIVERY_THRESHOLD - totals.subtotal;
-              hintEl.textContent = `Add ₹${formatINR(diff)} more for FREE Darjeeling delivery`;
+              hintEl.textContent = `Free delivery above ₹500 (add ₹${formatINR(diff)} more)`;
             }
           }
         } else {
@@ -2012,6 +1689,7 @@
         }
       }
 
+      // Free Delivery Progress Bar in Drawer
       const pct = Math.min(100, Math.round((totals.subtotal / FREE_DELIVERY_THRESHOLD) * 100));
       const freeText = document.getElementById('freeDeliveryText');
       const freePct = document.getElementById('freeDeliveryPercent');
@@ -2021,12 +1699,12 @@
       if (freePct) freePct.textContent = `${pct}%`;
       if (freeText) {
         if (totals.isPickup) {
-          freeText.textContent = 'Store Pickup at Harihar Prasad & Sons — FREE!';
+          freeText.textContent = 'Store Pickup at G Building, Chawk Bazar — FREE!';
         } else if (totals.subtotal >= FREE_DELIVERY_THRESHOLD) {
-          freeText.textContent = 'Unlocked FREE Darjeeling COD Delivery!';
+          freeText.textContent = 'FREE Delivery Unlocked!';
         } else {
           const diff = FREE_DELIVERY_THRESHOLD - totals.subtotal;
-          freeText.textContent = `Add ₹${formatINR(diff)} more for FREE Darjeeling delivery!`;
+          freeText.textContent = `Add ₹${formatINR(diff)} more for FREE Delivery!`;
         }
       }
 
@@ -2036,18 +1714,18 @@
       const footer = document.getElementById('cartDrawerFooter');
 
       if (state.cart.length === 0) {
-        if (emptyMsg) emptyMsg.classList.remove('hidden');
-        if (itemsContainer) itemsContainer.classList.add('hidden');
-        if (checkoutSection) checkoutSection.classList.add('hidden');
-        if (footer) footer.classList.add('hidden');
+        emptyMsg?.classList.remove('hidden');
+        itemsContainer?.classList.add('hidden');
+        checkoutSection?.classList.add('hidden');
+        footer?.classList.add('hidden');
         refreshIcons();
         return;
       }
 
-      if (emptyMsg) emptyMsg.classList.add('hidden');
-      if (itemsContainer) itemsContainer.classList.remove('hidden');
-      if (checkoutSection) checkoutSection.classList.remove('hidden');
-      if (footer) footer.classList.remove('hidden');
+      emptyMsg?.classList.add('hidden');
+      itemsContainer?.classList.remove('hidden');
+      checkoutSection?.classList.remove('hidden');
+      footer?.classList.remove('hidden');
 
       itemsContainer.innerHTML = state.cart
         .map((item) => {
@@ -2056,7 +1734,7 @@
           const fallbackImg = CATEGORY_IMAGES.default;
 
           return `
-            <div class="bg-white p-3 rounded-2xl border border-tea-deep/10 flex items-center gap-3 shadow-2xs">
+            <div class="bg-white p-3 rounded-2xl border border-parchment-border flex items-center gap-3">
               <img
                 src="${escapeHtml(item.image)}"
                 onerror="this.onerror=null;this.src='${fallbackImg}';"
@@ -2065,43 +1743,43 @@
               />
               <div class="min-w-0 flex-1">
                 <div class="flex items-start justify-between gap-2">
-                  <h5 class="font-bold text-tea-deep text-sm leading-tight truncate">${escapeHtml(item.name)}</h5>
+                  <h4 class="font-bold text-charcoal-ink text-sm leading-tight truncate">${escapeHtml(item.name)}</h4>
                   <button
                     type="button"
                     onclick="removeCartItem('${encodedKey}')"
                     aria-label="Remove item"
-                    class="text-tea-deep/40 hover:text-red-600 transition-colors cursor-pointer shrink-0 p-0.5"
+                    class="text-charcoal-ink/40 hover:text-red-600 transition-colors cursor-pointer shrink-0 p-0.5"
                   >
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
                 </div>
                 ${
                   item.variant && item.variant !== 'Standard'
-                    ? `<p class="text-[11px] text-tea-deep/65 truncate mt-0.5">${escapeHtml(item.variant)}</p>`
+                    ? `<p class="text-[11px] font-semibold text-tea-mid truncate mt-0.5">${escapeHtml(item.variant)}</p>`
                     : ''
                 }
 
                 <div class="flex items-center justify-between mt-2">
-                  <div class="inline-flex items-center gap-1.5 bg-parchment border border-tea-deep/15 rounded-lg p-0.5">
+                  <div class="inline-flex items-center gap-1.5 bg-parchment border border-parchment-border rounded-lg p-0.5">
                     <button
                       type="button"
                       onclick="updateCartItemQty('${encodedKey}', -1)"
                       aria-label="Decrease quantity"
-                      class="w-7 h-7 rounded-md hover:bg-tea-sage text-tea-deep flex items-center justify-center cursor-pointer"
+                      class="w-7 h-7 rounded-md hover:bg-tea-sage text-tea-deep font-extrabold flex items-center justify-center cursor-pointer"
                     >
-                      <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                      −
                     </button>
                     <span class="min-w-[20px] text-center text-xs font-extrabold text-tea-deep">${item.qty}</span>
                     <button
                       type="button"
                       onclick="updateCartItemQty('${encodedKey}', 1)"
                       aria-label="Increase quantity"
-                      class="w-7 h-7 rounded-md bg-tea-deep text-parchment hover:bg-tea-mid flex items-center justify-center cursor-pointer"
+                      class="w-7 h-7 rounded-md bg-tea-deep text-parchment hover:bg-tea-mid font-extrabold flex items-center justify-center cursor-pointer"
                     >
-                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                      +
                     </button>
                   </div>
-                  <span class="font-bold text-tea-deep text-sm">₹${formatINR(lineTotal)}</span>
+                  <span class="font-extrabold text-tea-deep text-sm">₹${formatINR(lineTotal)}</span>
                 </div>
               </div>
             </div>
@@ -2118,7 +1796,7 @@
     }
 
     // ==========================================
-    // 8. DIRECT WHATSAPP COD CHECKOUT (NO INTERNAL MODAL)
+    // 9. DIRECT WHATSAPP COD CHECKOUT
     // ==========================================
     function redirectToWhatsApp(messageText) {
       const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(messageText)}`;
@@ -2134,53 +1812,46 @@
       }
     }
 
-    function handleWhatsAppInquiry() {
+    window.handleWhatsAppInquiry = function () {
       if (state.cart.length > 0) {
-        toggleCartDrawer(true);
-        showToast('Basket ready! Enter your name & Darjeeling zone to send your COD order.');
+        window.toggleCartDrawer(true);
         return;
       }
       redirectToWhatsApp(
         'Namaste Harihar Prasad & Sons! I would like to inquire about groceries / Darjeeling tea.'
       );
-    }
+    };
 
-    function submitCODOrderToWhatsApp() {
+    window.submitCODOrderToWhatsApp = function () {
       const errorEl = document.getElementById('formErrorMsg');
 
       if (state.cart.length === 0) {
-        showToast('Your grocery basket is empty!');
+        showToast('Your basket is empty!');
         return;
       }
 
       const totals = getCartTotals();
       const nameInput = document.getElementById('customerName');
       const addressInput = document.getElementById('customerAddress');
-      const noteInput = document.getElementById('customerNote');
 
       const customerName = nameInput ? nameInput.value.trim() : '';
       const rawAddress = addressInput ? addressInput.value.trim() : '';
-      const note = noteInput ? noteInput.value.trim() : '';
 
       if (!customerName || (!totals.isPickup && !rawAddress)) {
-        if (errorEl) errorEl.classList.remove('hidden');
-        showToast('Please enter your Customer Name and Full Address.');
+        errorEl?.classList.remove('hidden');
+        showToast('Please enter your Customer Name and Address.');
         return;
       }
 
-      if (errorEl) errorEl.classList.add('hidden');
-
-      saveCustomerDetails(customerName, totals.locality, rawAddress, note);
+      errorEl?.classList.add('hidden');
+      saveCustomerDetails(customerName, totals.area, rawAddress);
 
       const formattedAddress = totals.isPickup
-        ? 'Store Pickup at Harihar Prasad & Sons, Darjeeling'
-        : `${rawAddress}, ${totals.locality}, Darjeeling`;
+        ? 'Store Pickup at G Building, Chawk Bazar, Beside Old Rum Shop, Darjeeling'
+        : `${rawAddress}, ${totals.area}, Darjeeling`;
 
-      const deliveryLabel = totals.isPickup
-        ? 'FREE Store Pickup'
-        : totals.deliveryFee === 0
-        ? 'FREE Darjeeling COD Delivery'
-        : `₹${formatINR(totals.deliveryFee)} Darjeeling Delivery`;
+      const deliveryLabel =
+        totals.deliveryFee === 0 ? 'FREE' : `₹${formatINR(totals.deliveryFee)}`;
 
       const orderLines = state.cart
         .map((item) => {
@@ -2191,31 +1862,26 @@
         })
         .join('\n');
 
-      const messageParts = [
+      const message = [
+        `*Harihar Prasad & Sons - New COD Order*`,
         `*Customer Name* - ${customerName}`,
         `*Address* - ${formattedAddress}`,
         `*Order* -`,
         orderLines,
         `*Delivery* - ${deliveryLabel}`,
         `*Total COD Amount* - *₹${formatINR(totals.grandTotal)}*`,
-      ];
+      ].join('\n');
 
-      if (note) {
-        messageParts.push(`*Note* - _${note}_`);
-      }
-
-      const message = messageParts.join('\n');
-
-      triggerHaptic(30);
+      triggerHaptic(28);
 
       state.cart = [];
       saveCartToStorage();
       renderProducts();
       renderCart();
-      toggleCartDrawer(false);
+      window.toggleCartDrawer(false);
 
       redirectToWhatsApp(message);
-    }
+    };
 
     function showToast(message) {
       const container = document.getElementById('toastContainer');
@@ -2223,7 +1889,7 @@
 
       const toast = document.createElement('div');
       toast.className =
-        'pointer-events-auto bg-tea-deep text-parchment text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-heritage border border-gold-warm/40 flex items-center gap-2.5 max-w-sm';
+        'pointer-events-auto bg-tea-deep text-parchment text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-lg border border-gold-warm/40 flex items-center gap-2 max-w-xs';
       toast.innerHTML = `
         <span class="w-2 h-2 rounded-full bg-gold-warm shrink-0"></span>
         <span>${escapeHtml(message)}</span>
@@ -2233,12 +1899,12 @@
 
       setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        toast.style.transition = 'all 0.25s ease';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.2s ease';
         setTimeout(() => {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
-        }, 250);
-      }, 2600);
+        }, 200);
+      }, 2200);
     }
   </script>
 </body>
